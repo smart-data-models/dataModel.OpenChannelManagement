@@ -1,52 +1,221 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    Spillway: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/Spillway/model.yaml#/Spillway"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenChannelManagement/Spillway/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description for a generic Spillway made for Raw-Water (Open Channels) System Management domain. Spillway represents a junction-type object, controlling the release of water from a dam or regulation structure downstream.
   title: Spillway
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - Spillway
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/Spillway/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/Spillway/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description for a generic Spillway made for Raw-Water (Open Channels) System Management domain. Spillway represents a junction-type object, controlling the release of water from a dam or regulation structure downstream.
+  version: 0.0.1
+externalDocs:
+  description: Spillway data model
+  url: https://github.com/smart-data-models/dataModel.OpenChannelManagement/tree/master/Spillway
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getSpillwayEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - Spillway
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/Spillway'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/Spillway/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Spillway:id:FFPG:06271993
+                    type: Spillway
+                    address:
+                      streetAddress: ''
+                      addressLocality: ''
+                      addressRegion: ''
+                      addressCountry: ''
+                      postalCode: ''
+                      postOfficeBoxNumber: ''
+                      areaServed: ''
+                    alternateName: SP01 - Thivae
+                    apronElevation: 22
+                    apronLength: 5
+                    areaServed: ''
+                    controlCrossSection: urn:ngsi-ld:Spillway:controlCrossSection:JXFD:60487647
+                    crestElevation: 26.4
+                    crestLength: 5
+                    curveDesignDischargeCoefficient: urn:ngsi-ld:Spillway:curveDesignDischargeCoefficient:GIWE:80160975
+                    curveDischargeCoefficient: urn:ngsi-ld:Spillway:curveDischargeCoefficient:MWGU:81565938
+                    curveElevationDischarge: urn:ngsi-ld:Spillway:curveElevationDischarge:CBWI:21948924
+                    dataProvider: EYDAP
+                    dateCreated: '2020-10-12T04:27:47Z'
+                    dateModified: '2021-09-26T16:22:05Z'
+                    description: Spillway 01 - Thivae
+                    designDischarge: 20
+                    designDischargeCoefficient: 0.4
+                    designHead: 30.4
+                    dischargeCoefficient: 5
+                    location:
+                      type: Point
+                      coordinates:
+                      - 60.3603485
+                      - -129.682253
+                    maxFloodElevation: 4
+                    name: SP01
+                    numberAbutments: 2
+                    owner:
+                    - urn:ngsi-ld:Spillway:items:OFPV:04640010
+                    - urn:ngsi-ld:Spillway:items:BFAT:33357858
+                    seeAlso:
+                    - urn:ngsi-ld:Spillway:items:VLIF:47226224
+                    - urn:ngsi-ld:Spillway:items:BDSZ:68275691
+                    source: ''
+                    spillwayType: Ogee
+                    spillwayWidth: 5
+                    tag: ''
+                    waterDischarge: 9
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/Spillway/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Spillway:id:FFPG:06271993
+                    type: Spillway
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: ''
+                        addressRegion: ''
+                        addressCountry: ''
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                        areaServed: ''
+                    alternateName:
+                      type: Property
+                      value: SP01 - Thivae
+                    apronElevation:
+                      type: Property
+                      value: 22
+                    apronLength:
+                      type: Property
+                      value: 5
+                    areaServed:
+                      type: Property
+                      value: ''
+                    controlCrossSection:
+                      type: Relationship
+                      object: urn:ngsi-ld:Spillway:controlCrossSection:JXFD:60487647
+                    crestElevation:
+                      type: Property
+                      value: 26.4
+                    crestLength:
+                      type: Property
+                      value: 5
+                    curveDesignDischargeCoefficient:
+                      type: Relationship
+                      object: urn:ngsi-ld:Spillway:curveDesignDischargeCoefficient:GIWE:80160975
+                    curveDischargeCoefficient:
+                      type: Relationship
+                      object: urn:ngsi-ld:Spillway:curveDischargeCoefficient:MWGU:81565938
+                    curveElevationDischarge:
+                      type: Relationship
+                      object: urn:ngsi-ld:Spillway:curveElevationDischarge:CBWI:21948924
+                    dataProvider:
+                      type: Property
+                      value: EYDAP
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-10-12T04:27:47Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-09-26T16:22:05Z'
+                    description:
+                      type: Property
+                      value: Spillway 01 - Thivae
+                    designDischarge:
+                      type: Property
+                      value: 20
+                    designDischargeCoefficient:
+                      type: Property
+                      value: 0.4
+                    designHead:
+                      type: Property
+                      value: 30.4
+                    dischargeCoefficient:
+                      type: Property
+                      value: 5
+                    location:
+                      type: Geoproperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 60.3603485
+                        - -129.682253
+                    maxFloodElevation:
+                      type: Property
+                      value: 4
+                    name:
+                      type: Property
+                      value: SP01
+                    numberAbutments:
+                      type: Property
+                      value: 2
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Spillway:items:OFPV:04640010
+                      - urn:ngsi-ld:Spillway:items:BFAT:33357858
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:Spillway:items:VLIF:47226224
+                      - urn:ngsi-ld:Spillway:items:BDSZ:68275691
+                    source:
+                      type: Property
+                      value: ''
+                    spillwayType:
+                      type: Property
+                      value: Ogee
+                    spillwayWidth:
+                      type: Property
+                      value: 5
+                    tag:
+                      type: Property
+                      value: ''
+                    waterDischarge:
+                      type: Property
+                      value: 9
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+components:
+  schemas:
+    Spillway:
+      $ref: https://smart-data-models.github.io/dataModel.OpenChannelManagement/Spillway/model.yaml#/Spillway

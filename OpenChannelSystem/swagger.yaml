@@ -1,52 +1,165 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OpenChannelSystem: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelSystem/model.yaml#/OpenChannelSystem"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelSystem/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic system made for Raw-Water (Open Channels) System Management domain. This entity represents either a system composed of different components (e.g., channels, junctions, cross-sections etc.) or just a component (e.g., a SluiceGate).
   title: OpenChannelSystem
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OpenChannelSystem
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelSystem/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelSystem/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic system made for Raw-Water (Open Channels) System Management domain. This entity represents either a system composed of different components (e.g., channels, junctions, cross-sections etc.) or just a component (e.g., a SluiceGate).
+  version: 0.0.1
+externalDocs:
+  description: OpenChannelSystem data model
+  url: https://github.com/smart-data-models/dataModel.OpenChannelManagement/tree/master/OpenChannelSystem
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOpenChannelSystemEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OpenChannelSystem
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OpenChannelSystem'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelSystem/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpenChannelSystem:id:EHTH:11109231
+                    type: OpenChannelSystem
+                    address:
+                      streetAddress: ''
+                      addressLocality: ''
+                      addressRegion: ''
+                      addressCountry: ''
+                      postalCode: ''
+                      postOfficeBoxNumber: ''
+                      areaServed: ''
+                    alternateName: ''
+                    areaServed: ''
+                    dataProvider: EYDAP
+                    dateCreated: '2020-12-07T21:37:19Z'
+                    dateModified: '2021-07-14T01:06:03Z'
+                    description: Conveyance System near Thivae
+                    hasSubSystem: urn:ngsi-ld:OpenChannelSystem:hasSubSystem:BYUP:86302765
+                    isComposedOf: urn:ngsi-ld:OpenChannelSystem:isComposedOf:UMLF:11032914
+                    location:
+                      type: Point
+                      coordinates:
+                      - 59.820118
+                      - -157.397178
+                    mostDownstreamPoint: urn:ngsi-ld:OpenChannelSystem:mostDownstreamPoint:IXHM:68215414
+                    mostUpstreamPoint: urn:ngsi-ld:OpenChannelSystem:mostUpstreamPoint:YUHY:75075828
+                    name: L7 - L11
+                    owner:
+                    - urn:ngsi-ld:OpenChannelSystem:items:WPHN:07387656
+                    - urn:ngsi-ld:OpenChannelSystem:items:JNVF:94407376
+                    seeAlso:
+                    - urn:ngsi-ld:OpenChannelSystem:items:EZUE:70603867
+                    - urn:ngsi-ld:OpenChannelSystem:items:MWLT:38533440
+                    source: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelSystem/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpenChannelSystem:id:EHTH:11109231
+                    type: OpenChannelSystem
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: ''
+                        addressRegion: ''
+                        addressCountry: ''
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                        areaServed: ''
+                    alternateName:
+                      type: Property
+                      value: ''
+                    areaServed:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: EYDAP
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-12-07T21:37:19Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-07-14T01:06:03Z'
+                    description:
+                      type: Property
+                      value: Conveyance System near Thivae
+                    hasSubSystem:
+                      type: Relationship
+                      object: urn:ngsi-ld:OpenChannelSystem:hasSubSystem:BYUP:86302765
+                    isComposedOf:
+                      type: Relationship
+                      object: urn:ngsi-ld:OpenChannelSystem:isComposedOf:UMLF:11032914
+                    location:
+                      type: Geoproperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 59.820118
+                        - -157.397178
+                    mostDownstreamPoint:
+                      type: Relationship
+                      object: urn:ngsi-ld:OpenChannelSystem:mostDownstreamPoint:IXHM:68215414
+                    mostUpstreamPoint:
+                      type: Relationship
+                      object: urn:ngsi-ld:OpenChannelSystem:mostUpstreamPoint:YUHY:75075828
+                    name:
+                      type: Property
+                      value: L7 - L11
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpenChannelSystem:items:WPHN:07387656
+                      - urn:ngsi-ld:OpenChannelSystem:items:JNVF:94407376
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpenChannelSystem:items:EZUE:70603867
+                      - urn:ngsi-ld:OpenChannelSystem:items:MWLT:38533440
+                    source:
+                      type: Property
+                      value: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+components:
+  schemas:
+    OpenChannelSystem:
+      $ref: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelSystem/model.yaml#/OpenChannelSystem
