@@ -7,7 +7,7 @@ Version: 0.0.1
 This entity contains a harmonised description of a generic Junction made for Raw-Water (Open Channels) System Management domain. A Junction defines a location where the characteristics of the channel changes, two or more channels come together or split apart, amounts of water are abstracted or inserted to the system etc.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.OpenChannelManagement/blob/master/OpenChannelJunction/doc/spec.md)
 
