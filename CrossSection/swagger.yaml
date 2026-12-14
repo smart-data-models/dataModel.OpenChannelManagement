@@ -1,52 +1,229 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    CrossSection: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/CrossSection/model.yaml#/CrossSection"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenChannelManagement/CrossSection/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic Cross-Section made for Raw-Water (Open Channels) System Management domain. A CrossSection defines any point of the system where raw-water properties are monitored by a device and/or computed via simulation.
   title: CrossSection
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - CrossSection
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/CrossSection/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/CrossSection/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic Cross-Section made for Raw-Water (Open Channels) System Management domain. A CrossSection defines any point of the system where raw-water properties are monitored by a device and/or computed via simulation.
+  version: 0.0.1
+externalDocs:
+  description: CrossSection data model
+  url: https://github.com/smart-data-models/dataModel.OpenChannelManagement/tree/master/CrossSection
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getCrossSectionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - CrossSection
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/CrossSection'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/CrossSection/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CrossSection:id:COGE:70479090
+                    type: CrossSection
+                    address:
+                      streetAddress: ''
+                      addressLocality: ''
+                      addressRegion: ''
+                      addressCountry: ''
+                      postalCode: ''
+                      postOfficeBoxNumber: ''
+                      areaServed: ''
+                    alternateName: Giona
+                    areaServed: ''
+                    attachedTo: urn:ngsi-ld:CrossSection:attachedTo:CTHP:74683243
+                    bottomSlope: 0.02
+                    bottomWidth: 5
+                    crossSectionGeometry: Trapezoidal
+                    dataProvider: ''
+                    dateCreated: '1990-11-25T18:54:15Z'
+                    dateModified: '1999-04-24T10:03:17Z'
+                    description: Giona 1
+                    diameter: 0
+                    energyHead: 0.032
+                    inheritsFrom: urn:ngsi-ld:CrossSection:inheritsFrom:JXFD:60487647
+                    leftSideSlope: 0.02
+                    location:
+                      type: Point
+                      coordinates:
+                      - 28.7415145
+                      - -31.163341
+                    maxWaterDepth: 4
+                    name: L3
+                    observedBy: urn:ngsi-ld:CrossSection:observedBy:WJTI:74120377
+                    owner:
+                    - urn:ngsi-ld:CrossSection:items:ILNP:15826171
+                    - urn:ngsi-ld:CrossSection:items:RUEP:96519173
+                    position:
+                      distance: 864.6
+                      refPoint: urn:ngsi-ld:CrossSection:refPoint:JXFD:60487647
+                    rightSideSlope: 0.02
+                    seeAlso:
+                    - urn:ngsi-ld:CrossSection:items:GEPQ:35001404
+                    - urn:ngsi-ld:CrossSection:items:YRBN:14719571
+                    source: ''
+                    specificConductivity: 260
+                    tag: ''
+                    turbidity: 11.8
+                    waterFlow: 12
+                    waterLevel: 2.9
+                    waterTemperature: 9.6
+                    waterVelocity: 0.082
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/CrossSection/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:CrossSection:id:COGE:70479090
+                    type: CrossSection
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: ''
+                        addressRegion: ''
+                        addressCountry: ''
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                        areaServed: ''
+                    alternateName:
+                      type: Property
+                      value: Giona
+                    areaServed:
+                      type: Property
+                      value: ''
+                    attachedTo:
+                      type: object
+                      value: urn:ngsi-ld:CrossSection:attachedTo:CTHP:74683243
+                    bottomSlope:
+                      type: Property
+                      value: 0.02
+                    bottomWidth:
+                      type: Property
+                      value: 5
+                    crossSectionGeometry:
+                      type: Property
+                      value: Trapezoidal
+                    dataProvider:
+                      type: Property
+                      value: ''
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1990-11-25T18:54:15Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1999-04-24T10:03:17Z'
+                    description:
+                      type: Property
+                      value: Giona 1
+                    diameter:
+                      type: Property
+                      value: 0
+                    energyHead:
+                      type: Property
+                      value: 0.032
+                    inheritsFrom:
+                      type: object
+                      value: urn:ngsi-ld:CrossSection:inheritsFrom:JXFD:60487647
+                    leftSideSlope:
+                      type: Property
+                      value: 0.02
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - 28.7415145
+                        - -31.163341
+                    maxWaterDepth:
+                      type: Property
+                      value: 4
+                    name:
+                      type: Property
+                      value: L3
+                    observedBy:
+                      type: object
+                      value: urn:ngsi-ld:CrossSection:observedBy:WJTI:74120377
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:CrossSection:items:ILNP:15826171
+                      - urn:ngsi-ld:CrossSection:items:RUEP:96519173
+                    position:
+                      type: Property
+                      value:
+                        distance: 864.6
+                        refPoint: urn:ngsi-ld:CrossSection:refPoint:JXFD:60487647
+                    rightSideSlope:
+                      type: Property
+                      value: 0.02
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:CrossSection:items:GEPQ:35001404
+                      - urn:ngsi-ld:CrossSection:items:YRBN:14719571
+                    source:
+                      type: Property
+                      value: ''
+                    specificConductivity:
+                      type: Property
+                      value: 260
+                    tag:
+                      type: Property
+                      value: ''
+                    turbidity:
+                      type: Property
+                      value: 11.8
+                    waterFlow:
+                      type: Property
+                      value: 12
+                    waterLevel:
+                      type: Property
+                      value: 2.9
+                    waterTemperature:
+                      type: Property
+                      value: 9.6
+                    waterVelocity:
+                      type: Property
+                      value: 0.082
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+components:
+  schemas:
+    CrossSection:
+      $ref: https://smart-data-models.github.io/dataModel.OpenChannelManagement/CrossSection/model.yaml#/CrossSection

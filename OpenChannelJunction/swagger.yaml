@@ -1,52 +1,184 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OpenChannelJunction: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/model.yaml#/OpenChannelJunction"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic Junction made for Raw-Water (Open Channels) System Management domain. A Junction defines a location where the characteristics of the channel changes, two or more channels come together or split apart, amounts of water are abstracted or inserted to the system etc.
   title: OpenChannelJunction
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OpenChannelJunction
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic Junction made for Raw-Water (Open Channels) System Management domain. A Junction defines a location where the characteristics of the channel changes, two or more channels come together or split apart, amounts of water are abstracted or inserted to the system etc.
+  version: 0.0.1
+externalDocs:
+  description: OpenChannelJunction data model
+  url: https://github.com/smart-data-models/dataModel.OpenChannelManagement/tree/master/OpenChannelJunction
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOpenChannelJunctionEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OpenChannelJunction
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OpenChannelJunction'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpenChannelJunction:id:PTOM:78370074
+                    type: OpenChannelJunction
+                    address:
+                      streetAddress: ''
+                      addressLocality: ''
+                      addressRegion: ''
+                      addressCountry: ''
+                      postalCode: ''
+                      postOfficeBoxNumber: ''
+                    alternateName: Thivae
+                    areaServed: ''
+                    dataProvider: EYDAP
+                    dateCreated: '1983-10-11T21:04:39Z'
+                    dateModified: '1982-03-03T08:37:57Z'
+                    location:
+                      type: Point
+                      coordinates:
+                      - -65.2981945
+                      - -22.649102
+                    name: J1
+                    owner:
+                    - urn:ngsi-ld:OpenChannelJunction:items:QPEH:03184806
+                    - urn:ngsi-ld:OpenChannelJunction:items:PUHR:34031741
+                    position:
+                      distance: 160.6
+                      refPoint: urn:ngsi-ld:OpenChannelJunction:refPoint:JXFD:60487647
+                    downstreamNode: urn:ngsi-ld:OpenChannelJunction:downstreamNode:CBWI:21948924
+                    upstreamNode: urn:ngsi-ld:OpenChannelJunction:upstreamNode:MWGU:81565938
+                    observedBy: urn:ngsi-ld:OpenChannelJunction:observedBy:GIWE:80160975
+                    uniqueName: J1
+                    tag: ''
+                    waterOutflow: 0.12
+                    waterInflow: 0.15
+                    waterLevel: 0.85
+                    seeAlso:
+                    - urn:ngsi-ld:OpenChannelJunction:items:KTWJ:61564622
+                    - urn:ngsi-ld:OpenChannelJunction:items:JOMY:24566116
+                    source: ''
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpenChannelJunction:id:PTOM:78370074
+                    type: OpenChannelJunction
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: ''
+                        addressRegion: ''
+                        addressCountry: ''
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                        areaServed: ''
+                    alternateName:
+                      type: Property
+                      value: Thivae
+                    areaServed:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: EYDAP
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1983-10-11T21:04:39Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1982-03-03T08:37:57Z'
+                    description:
+                      type: Property
+                      value: Open Channel Junction
+                    downstreamNode:
+                      type: Relationship
+                      object: urn:ngsi-ld:OpenChannelJunction:downstreamNode:CBWI:21948924
+                    location:
+                      type: Geoproperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -65.2981945
+                        - -22.649102
+                    name:
+                      type: Property
+                      value: J1
+                    observedBy:
+                      type: Relationship
+                      object: urn:ngsi-ld:OpenChannelJunction:observedBy:GIWE:80160975
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpenChannelJunction:items:QPEH:03184806
+                      - urn:ngsi-ld:OpenChannelJunction:items:PUHR:34031741
+                    position:
+                      type: Property
+                      value:
+                        distance: 160.6
+                        refPoint: urn:ngsi-ld:OpenChannelJunction:refPoint:JXFD:60487647
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpenChannelJunction:items:KTWJ:61564622
+                      - urn:ngsi-ld:OpenChannelJunction:items:JOMY:24566116
+                    source:
+                      type: Property
+                      value: ''
+                    tag:
+                      type: Property
+                      value: ''
+                    uniqueName:
+                      type: Property
+                      value: J1
+                    upstreamNode:
+                      type: Relationship
+                      object: urn:ngsi-ld:OpenChannelJunction:upstreamNode:MWGU:81565938
+                    waterInflow:
+                      type: Property
+                      value: 0.15
+                    waterOutflow:
+                      type: Property
+                      value: 0.12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+components:
+  schemas:
+    OpenChannelJunction:
+      $ref: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelJunction/model.yaml#/OpenChannelJunction

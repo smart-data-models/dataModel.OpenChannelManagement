@@ -1,52 +1,197 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OpenChannelCurve: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelCurve/model.yaml#/OpenChannelCurve"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelCurve/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic curve made for Raw-Water (Open Channels) System Management domain.
   title: OpenChannelCurve
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OpenChannelCurve
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelCurve/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelCurve/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic curve made for Raw-Water (Open Channels) System Management domain.
+  version: 0.0.1
+externalDocs:
+  description: OpenChannelCurve data model
+  url: https://github.com/smart-data-models/dataModel.OpenChannelManagement/tree/master/OpenChannelCurve
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOpenChannelCurveEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OpenChannelCurve
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OpenChannelCurve'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelCurve/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpenChannelCurve:id:FMCV:30717942
+                    type: OpenChannelCurve
+                    address:
+                      streetAddress: ''
+                      addressLocality: ''
+                      addressRegion: ''
+                      addressCountry: ''
+                      postalCode: ''
+                      postOfficeBoxNumber: ''
+                      areaServed: ''
+                    alternateName: ''
+                    areaServed: ''
+                    curveType: a/H-C
+                    dataProvider: NTUA
+                    dateCreated: '2003-09-09T04:19:40Z'
+                    dateModified: '2019-04-13T13:45:31Z'
+                    description: Open Channel Curve for a/H-C
+                    location:
+                      type: Point
+                      coordinates:
+                      - -71.481035
+                      - -148.255307
+                    name: Curve_1
+                    owner:
+                    - urn:ngsi-ld:OpenChannelCurve:items:EXUV:99745990
+                    - urn:ngsi-ld:OpenChannelCurve:items:HXOV:60683026
+                    seeAlso:
+                    - urn:ngsi-ld:OpenChannelCurve:items:IZFN:20714900
+                    - urn:ngsi-ld:OpenChannelCurve:items:RDSS:63995745
+                    source: ''
+                    tag: a/H-C curve
+                    xData:
+                    - 0.001
+                    - 0.1
+                    - 0.2
+                    - 0.3
+                    - 0.4
+                    - 0.5
+                    - 0.6
+                    - 0.7
+                    yData:
+                    - 0.61
+                    - 0.593
+                    - 0.5942
+                    - 0.5988
+                    - 0.607
+                    - 0.6209
+                    - 0.6395
+                    - 0.6628
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelCurve/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OpenChannelCurve:id:FMCV:30717942
+                    type: OpenChannelCurve
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: ''
+                        addressRegion: ''
+                        addressCountry: ''
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                        areaServed: ''
+                    alternateName:
+                      type: Property
+                      value: ''
+                    areaServed:
+                      type: Property
+                      value: ''
+                    curveType:
+                      type: Property
+                      value: a/H-C
+                    dataProvider:
+                      type: Property
+                      value: NTUA
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2003-09-09T04:19:40Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2019-04-13T13:45:31Z'
+                    description:
+                      type: Property
+                      value: Open Channel Curve for a/H-C
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -71.481035
+                        - -148.255307
+                    name:
+                      type: Property
+                      value: Curve_1
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpenChannelCurve:items:EXUV:99745990
+                      - urn:ngsi-ld:OpenChannelCurve:items:HXOV:60683026
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:OpenChannelCurve:items:IZFN:20714900
+                      - urn:ngsi-ld:OpenChannelCurve:items:RDSS:63995745
+                    source:
+                      type: Property
+                      value: ''
+                    tag:
+                      type: Property
+                      value: a/H-C curve
+                    xData:
+                      type: Property
+                      value:
+                      - 0.001
+                      - 0.1
+                      - 0.2
+                      - 0.3
+                      - 0.4
+                      - 0.5
+                      - 0.6
+                      - 0.7
+                    yData:
+                      type: Property
+                      value:
+                      - 0.61
+                      - 0.593
+                      - 0.5942
+                      - 0.5988
+                      - 0.607
+                      - 0.6209
+                      - 0.6395
+                      - 0.6628
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+components:
+  schemas:
+    OpenChannelCurve:
+      $ref: https://smart-data-models.github.io/dataModel.OpenChannelManagement/OpenChannelCurve/model.yaml#/OpenChannelCurve

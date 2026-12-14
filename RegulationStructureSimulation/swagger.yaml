@@ -1,52 +1,237 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    RegulationStructureSimulation: 
-      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/RegulationStructureSimulation/model.yaml#/RegulationStructureSimulation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.OpenChannelManagement/RegulationStructureSimulation/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a data model for regulation structure simulation, for Raw-Water (Open Channels) System Management domain.
   title: RegulationStructureSimulation
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - RegulationStructureSimulation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/RegulationStructureSimulation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.OpenChannelManagement/RegulationStructureSimulation/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a data model for regulation structure simulation, for Raw-Water (Open Channels) System Management domain.
+  version: 0.0.1
+externalDocs:
+  description: RegulationStructureSimulation data model
+  url: https://github.com/smart-data-models/dataModel.OpenChannelManagement/tree/master/RegulationStructureSimulation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getRegulationStructureSimulationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - RegulationStructureSimulation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/RegulationStructureSimulation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/RegulationStructureSimulation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RegulationStructureSimulation:id:SCAU:96103454
+                    type: RegulationStructureSimulation
+                    address:
+                      streetAddress: ''
+                      addressLocality: ''
+                      addressRegion: ''
+                      addressCountry: ''
+                      postalCode: ''
+                      postOfficeBoxNumber: ''
+                    alternateName: Regulation Structure Simulation 1
+                    areaServed: ''
+                    dataProvider: NTUA
+                    dateCreated: '2020-09-09T09:53:49Z'
+                    dateModified: '1978-02-07T04:20:08Z'
+                    description: Regulation Structure Simulation
+                    endSimulationTime: '2020-12-19T09:56:49Z'
+                    equivalentSluiceOpening: 490
+                    estimatedGateDischargeCoefficient: 0.401
+                    initialConditions:
+                    - waterAttribute: WaterFlow
+                      value: 13.29
+                      targetURI: urn:ngsi-ld:CrossSection:CS01
+                    - waterAttribute: Upstream Depth
+                      value: 21
+                      targetURI: urn:ngsi-ld:CrossSection:CS02
+                    - waterAttribute: GateOpening
+                      value: 515
+                      targetURI: urn:ngsi-ld:SluiceGate:SG01
+                    inputParameters:
+                    - waterAttribute: dischargeCoefficient
+                      value: 1.9
+                      targetURI: urn:ngsi-ld:Spillway:SP01
+                    - waterAttribute: gateDischargeCoefficient
+                      value: 0.45
+                      targetURI: urn:ngsi-ld:SluiceGate:SG01
+                    location:
+                      type: Point
+                      coordinates:
+                      - -27.391838
+                      - -16.801411
+                    modelError: 0.004
+                    modelledDischarge: 14
+                    name: Regulation_Structure_Simulation_1
+                    owner:
+                    - urn:ngsi-ld:RegulationStructureSimulation:items:XYXQ:62496984
+                    - urn:ngsi-ld:RegulationStructureSimulation:items:ZHVH:90072950
+                    seeAlso:
+                    - urn:ngsi-ld:RegulationStructureSimulation:items:HQQG:85737160
+                    - urn:ngsi-ld:RegulationStructureSimulation:items:PCHL:09983431
+                    simulationOutput:
+                    - waterAttribute: waterLevel
+                      value: 3.5
+                      targetURI: urn:ngsi-ld:CrossSection:CS01
+                    - waterAttribute: gateOpening
+                      value: 450
+                      targetURI: urn:ngsi-ld:SluiceGate:SG01
+                    source: ''
+                    spillwayFlow: 0
+                    startSimulationTime: '2020-12-19T09:55:49Z'
+                    targetDischarge: 14
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.OpenChannelManagement/RegulationStructureSimulation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:RegulationStructureSimulation:id:SCAU:96103454
+                    type: RegulationStructureSimulation
+                    address:
+                      type: Property
+                      value:
+                        streetAddress: ''
+                        addressLocality: ''
+                        addressRegion: ''
+                        addressCountry: ''
+                        postalCode: ''
+                        postOfficeBoxNumber: ''
+                    alternateName:
+                      type: Property
+                      value: Regulation Structure Simulation 1
+                    areaServed:
+                      type: Property
+                      value: ''
+                    dataProvider:
+                      type: Property
+                      value: NTUA
+                    dateCreated:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2020-09-09T09:53:49Z'
+                    dateModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '1978-02-07T04:20:08Z'
+                    description:
+                      type: Property
+                      value: Regulation Structure Simulation
+                    endSimulationTime:
+                      type: Property
+                      value:
+                        '@type': Datetime
+                        '@value': '2020-12-19T09:56:49Z'
+                    equivalentSluiceOpening:
+                      type: Property
+                      value: 490
+                    estimatedGateDischargeCoefficient:
+                      type: Property
+                      value: 0.401
+                    initialConditions:
+                      type: Property
+                      value:
+                      - waterAttribute: WaterFlow
+                        value: 13.29
+                        targetURI: urn:ngsi-ld:CrossSection:CS01
+                      - waterAttribute: Upstream Depth
+                        value: 21
+                        targetURI: urn:ngsi-ld:CrossSection:CS02
+                      - waterAttribute: GateOpening
+                        value: 515
+                        targetURI: urn:ngsi-ld:SluiceGate:SG01
+                    inputParameters:
+                      type: Property
+                      value:
+                      - waterAttribute: dischargeCoefficient
+                        value: 1.9
+                        targetURI: urn:ngsi-ld:Spillway:SP01
+                      - waterAttribute: gateDischargeCoefficient
+                        value: 0.45
+                        targetURI: urn:ngsi-ld:SluiceGate:SG01
+                    location:
+                      type: Geoproperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -27.391838
+                        - -16.801411
+                    modelError:
+                      type: Property
+                      value: 0.004
+                    modelledDischarge:
+                      type: Property
+                      value: 14
+                    name:
+                      type: Property
+                      value: Regulation_Structure_Simulation_1
+                    owner:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:RegulationStructureSimulation:items:XYXQ:62496984
+                      - urn:ngsi-ld:RegulationStructureSimulation:items:ZHVH:90072950
+                    seeAlso:
+                      type: Property
+                      value:
+                      - urn:ngsi-ld:RegulationStructureSimulation:items:HQQG:85737160
+                      - urn:ngsi-ld:RegulationStructureSimulation:items:PCHL:09983431
+                    simulationOutput:
+                      type: Property
+                      value:
+                      - waterAttribute: waterLevel
+                        value: 3.5
+                        targetURI: urn:ngsi-ld:CrossSection:CS01
+                      - waterAttribute: gateOpening
+                        value: 450
+                        targetURI: urn:ngsi-ld:SluiceGate:SG01
+                    source:
+                      type: Property
+                      value: ''
+                    spillwayFlow:
+                      type: Property
+                      value: 0
+                    startSimulationTime:
+                      type: Property
+                      value:
+                        '@type': Datetime
+                        '@value': '2020-12-19T09:55:49Z'
+                    targetDischarge:
+                      type: Property
+                      value: 14
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.OpenChannelManagement/master/context.jsonld
+components:
+  schemas:
+    RegulationStructureSimulation:
+      $ref: https://smart-data-models.github.io/dataModel.OpenChannelManagement/RegulationStructureSimulation/model.yaml#/RegulationStructureSimulation
